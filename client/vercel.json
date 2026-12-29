@@ -2,15 +2,15 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://aether-chart-backend.onrender.com/api/:path*"
+      "destination": "https://aether-chart-1.onrender.com/api/:path*"
     },
     {
       "source": "/socket.io",
-      "destination": "https://aether-chart-backend.onrender.com/socket.io"
+      "destination": "https://aether-chart-1.onrender.com/socket.io"
     },
     {
       "source": "/socket.io/:path*",
-      "destination": "https://aether-chart-backend.onrender.com/socket.io/:path*"
+      "destination": "https://aether-chart-1.onrender.com/socket.io/:path*"
     }
   ]
 }
