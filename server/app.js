@@ -199,6 +199,18 @@ const connectMongoDB = async () => {
   } catch (err) {
     isConnecting = false;
     console.error('❌ MongoDB Connection Error:', err.message);
+    console.error('MongoDB error details:', {
+      name: err.name,
+      code: err.code,
+      reasonType: err.reason?.type,
+      servers: err.reason?.servers
+        ? Array.from(err.reason.servers.entries()).map(([host, description]) => ({
+            host,
+            type: description?.type,
+            error: description?.error?.message
+          }))
+        : []
+    });
     if (err.name === 'MongooseServerSelectionError') {
       console.error('💡 Atlas Tip: Ensure 0.0.0.0/0 is whitelisted in MongoDB Atlas Network Access.');
     } else if (err.message && err.message.includes('auth')) {
