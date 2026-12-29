@@ -1059,7 +1059,7 @@ const Sidebar = ({ onSelectStatus: onSelectStatusProp, onSelectChat: onSelectCha
 
               try {
                 const token = sessionStorage.getItem('aether_token') || localStorage.getItem('token');
-                const res = await fetch(`${process.env.REACT_APP_API_URL || ''}/api/ai/chat`, {
+                const res = await fetch(`${import.meta.env.VITE_API_URL || ''}/api/ai/chat`, {
                   method: 'POST',
                   headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
                   body: JSON.stringify({ prompt: userPrompt, history: updatedHistory })

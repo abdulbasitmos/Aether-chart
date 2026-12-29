@@ -77,7 +77,7 @@ const SettingsView = () => {
     setLoadingTickets(true);
     try {
       const token = sessionStorage.getItem('aether_token') || localStorage.getItem('token');
-      const res = await fetch(`${process.env.REACT_APP_API_URL || ''}/api/support/my-tickets`, {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || ''}/api/support/my-tickets`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       const data = await res.json();
@@ -112,7 +112,7 @@ const SettingsView = () => {
     if (!ticketMessage.trim()) return toast.error('Please describe your issue');
     try {
       const token = sessionStorage.getItem('aether_token') || localStorage.getItem('token');
-      const res = await fetch(`${process.env.REACT_APP_API_URL || ''}/api/support/contact`, {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || ''}/api/support/contact`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify({ subject: ticketSubject, message: ticketMessage })
